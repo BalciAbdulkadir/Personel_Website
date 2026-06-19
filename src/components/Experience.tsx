@@ -4,9 +4,20 @@ import { Briefcase, Calendar } from "lucide-react";
 const Experience = () => {
     const experiences = [
         {
+            company: "Medipol Sağlık Grubu",
+            role: "IT Field Support Specialist",
+            period: "05/2026 - Günümüz",
+            description: [
+                "Medipol Sağlık Grubunun en büyük hastanelerinden biri olan Medipol Mega Üniversite Hastanesi'nde, 1000+ kullanıcıya hizmet veren IT departmanında çalışıyorum.",
+                "Kurumun IT altyapısının sorunsuz çalışmasını sağlamak için, kullanıcıların bilgisayar ve yazıcı sorunlarını çözmek, ağ bağlantı problemlerini gidermek ve yazılım güncellemelerini yönetmek gibi görevleri yerine getiriyorum.",
+                "Ayrıca, kurumun IT güvenlik politikalarını uygulamak ve kullanıcıların veri güvenliğini sağlamak için gerekli önlemleri almak da sorumluluklarım arasında yer alıyor."
+            ]
+        },
+
+        {
             company: "Serbest Geliştirici",
             role: "Full Stack Developer",
-            period: "09/2025 - Günümüz",
+            period: "09/2025 - 05/2026",
             description: [
                 "Özel Yazılım: Gıda ve perakende sektörü için ASP.NET Core ve React ile performans odaklı web mimarileri geliştirdim.",
                 "CMS Çözümleri: KOBİ'ler için WordPress tabanlı kurumsal web siteleri kurdum; tema özelleştirme ve güvenlik optimizasyonlarını sağladım."
