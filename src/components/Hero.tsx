@@ -59,14 +59,13 @@ export default function Hero({ t }: { t: UI }) {
             </div>
           </div>
 
-          <div className="relative mx-auto h-44 w-44 md:h-56 md:w-56">
-            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_60%,rgba(74,222,128,0.28),transparent_68%)]" aria-hidden />
+          <div className="mx-auto h-44 w-44 md:h-56 md:w-56">
             <img
               src={profile.photo}
               alt={profile.name}
               width={224}
               height={224}
-              className="relative h-full w-full object-contain [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+              className="h-full w-full object-contain [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
             />
           </div>
         </div>
