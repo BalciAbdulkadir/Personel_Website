@@ -8,8 +8,8 @@ export const profile = {
   phone: "+90 541 815 66 61",
   phoneHref: "tel:+905418156661",
   github: "https://github.com/BalciAbdulkadir",
-  linkedin: "https://linkedin.com/in/abdülkadir-balcı",
-  photo: "/kariyer.webp",
+  linkedin: "https://www.linkedin.com/in/abdulkadir-balci/",
+  photo: "/profil.webp",
 };
 
 export type Project = {
@@ -133,7 +133,7 @@ type Job = {
 export const jobs: Job[] = [
   {
     company: "Medipol Mega Üniversite Hastanesi",
-    role: { tr: "IT Saha Destek Uzmanı", en: "IT Field Support Specialist" },
+    role: { tr: "IT Saha Destek Uzman Yardımcısı", en: "Assistant IT Field Support Specialist" },
     from: "2026-05",
     bullets: {
       tr: [

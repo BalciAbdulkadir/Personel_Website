@@ -5,7 +5,7 @@ import Section from "./Section";
 export default function Contact({ t }: { t: UI }) {
   const rows = [
     { icon: Mail, label: t.email, value: profile.email, href: `mailto:${profile.email}` },
-    { icon: Linkedin, label: "linkedin", value: "in/abdülkadir-balcı", href: profile.linkedin },
+    { icon: Linkedin, label: "linkedin", value: "in/abdulkadir-balci", href: profile.linkedin },
     { icon: Github, label: "github", value: "BalciAbdulkadir", href: profile.github },
     { icon: Phone, label: t.phone, value: profile.phone, href: profile.phoneHref },
   ];
