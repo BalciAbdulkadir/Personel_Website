@@ -1,91 +1,51 @@
-import { Card } from "@/components/ui/card";
-import { Briefcase, Calendar } from "lucide-react";
+import { jobs, type Lang, type UI } from "@/content";
+import Section from "./Section";
 
-const Experience = () => {
-    const experiences = [
-        {
-            company: "Medipol Sağlık Grubu",
-            role: "IT Field Support Specialist",
-            period: "05/2026 - Günümüz",
-            description: [
-                "Medipol Sağlık Grubunun en büyük hastanelerinden biri olan Medipol Mega Üniversite Hastanesi'nde, 1000+ kullanıcıya hizmet veren IT departmanında çalışıyorum.",
-                "Kurumun IT altyapısının sorunsuz çalışmasını sağlamak için, kullanıcıların bilgisayar ve yazıcı sorunlarını çözmek, ağ bağlantı problemlerini gidermek ve yazılım güncellemelerini yönetmek gibi görevleri yerine getiriyorum.",
-                "Ayrıca, kurumun IT güvenlik politikalarını uygulamak ve kullanıcıların veri güvenliğini sağlamak için gerekli önlemleri almak da sorumluluklarım arasında yer alıyor."
-            ]
-        },
-
-        {
-            company: "Serbest Geliştirici",
-            role: "Full Stack Developer",
-            period: "09/2025 - 05/2026",
-            description: [
-                "Özel Yazılım: Gıda ve perakende sektörü için ASP.NET Core ve React ile performans odaklı web mimarileri geliştirdim.",
-                "CMS Çözümleri: KOBİ'ler için WordPress tabanlı kurumsal web siteleri kurdum; tema özelleştirme ve güvenlik optimizasyonlarını sağladım."
-            ]
-        },
-        {
-            company: "Akçaabat Belediyesi",
-            role: "Bilgi İşlem Stajyeri",
-            period: "07/2025 - 09/2025",
-            description: [
-                "Windows istemci kurulumları ve ağ yapılandırma destekleri sağladım.",
-                "Otomasyon sistemlerinin bakımı aşamalarına destek oldum.",
-                "Son kullanıcı desteği sağladım.",
-                "Kurumun Bilgi İşlem görevlisi izne çıktığında, geçici olarak tek başıma sorumluluk aldım."
-            ]
-        }
-    ];
-
-    return (
-        <section id="experience" className="section-padding bg-muted/30">
-            <div className="container-max">
-                <div className="text-center mb-16 animate-fade-in">
-                    <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                        <span className="gradient-text">Deneyim</span>
-                    </h2>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                        Profesyonel iş geçmişim ve tecrübelerim
-                    </p>
-                </div>
-
-                <div className="max-w-3xl mx-auto space-y-8">
-                    {experiences.map((exp, index) => (
-                        <Card key={index} className="glass-effect border-border p-8 card-hover animate-slide-up relative overflow-hidden">
-                            <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-primary to-accent opacity-80" />
-
-                            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-                                <div>
-                                    <h3 className="text-2xl font-bold text-foreground mb-2 flex items-center">
-                                        <Briefcase className="mr-3 h-6 w-6 text-primary" />
-                                        {exp.company}
-                                    </h3>
-                                    <span className="text-xl text-primary font-medium pl-9 block">
-                                        {exp.role}
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center text-muted-foreground bg-primary/10 px-4 py-2 rounded-full w-fit">
-                                    <Calendar className="mr-2 h-4 w-4" />
-                                    <span className="text-sm font-semibold">{exp.period}</span>
-                                </div>
-                            </div>
-
-                            <div className="pl-0 md:pl-9">
-                                <ul className="space-y-3">
-                                    {exp.description.map((item, i) => (
-                                        <li key={i} className="flex items-start text-muted-foreground">
-                                            <span className="mr-3 mt-2 h-1.5 w-1.5 rounded-full bg-accent flex-shrink-0" />
-                                            <span className="leading-relaxed">{item}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </Card>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+const fmt = (ym: string, lang: Lang) => {
+  const [y, m] = ym.split("-").map(Number);
+  return new Date(y, m - 1).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { month: "short", year: "numeric" });
 };
 
-export default Experience;
+// commit hash'i gibi görünen kısa, sabit bir kimlik
+const hash = (s: string) => {
+  let h = 0;
+  for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h.toString(16).padStart(7, "0").slice(0, 7);
+};
+
+export default function Experience({ t, lang }: { t: UI; lang: Lang }) {
+  return (
+    <Section id="experience" title={t.expTitle}>
+      <ol className="relative space-y-10 border-l border-line pl-6">
+        {jobs.map((j, i) => (
+          <li key={j.company} className="relative">
+            <span
+              className={`absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 ${
+                i === 0 ? "border-term bg-term" : "border-dim bg-bg"
+              }`}
+              aria-hidden
+            />
+            <p className="text-xs text-dim">
+              <span className="text-amber">commit {hash(j.company)}</span>
+              {i === 0 && <span className="ml-2 text-cyan">(HEAD -&gt; main)</span>}
+            </p>
+            <h3 className="mt-1 text-base font-semibold text-fg sm:text-lg">
+              {j.role[lang]} <span className="text-term">@ {j.company}</span>
+            </h3>
+            <p className="text-xs text-dim">
+              {fmt(j.from, lang)} – {j.to ? fmt(j.to, lang) : t.present}
+            </p>
+            <ul className="mt-3 space-y-2 text-sm leading-6 text-dim">
+              {j.bullets[lang].map((b) => (
+                <li key={b} className="flex gap-2">
+                  <span className="text-term">+</span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}

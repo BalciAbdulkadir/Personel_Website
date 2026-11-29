@@ -1,94 +1,73 @@
-import React from "react";
-import ThemeToggle from "@/components/ThemeToggle";
-
+import { useEffect, useState } from "react";
 import { ArrowDown, Mail } from "lucide-react";
+import { profile, type UI } from "@/content";
 
-const Hero: React.FC = () => {
-  const scrollToProjects = () => {
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-  };
+const CMD = "whoami";
 
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
+export default function Hero({ t }: { t: UI }) {
+  const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [typed, setTyped] = useState(reduce ? CMD.length : 0);
+
+  useEffect(() => {
+    if (typed >= CMD.length) return;
+    const id = setTimeout(() => setTyped((n) => n + 1), 110);
+    return () => clearTimeout(id);
+  }, [typed]);
+
+  const done = typed >= CMD.length;
 
   return (
-    <section className="min-h-screen flex items-center justify-center section-padding relative overflow-hidden">
-      <ThemeToggle />
+    <section id="top" className="mx-auto max-w-5xl px-4 pb-12 pt-10 sm:px-6 md:pt-20">
+      <div className="window overflow-hidden">
+        <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
+          <span className="h-3 w-3 rounded-full bg-rose/80" />
+          <span className="h-3 w-3 rounded-full bg-amber/80" />
+          <span className="h-3 w-3 rounded-full bg-term/80" />
+          <span className="ml-3 truncate text-xs text-dim">{profile.handle}@portfolio: ~</span>
+        </div>
 
-
-      {/* Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-20 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-float" />
-        <div
-          className="absolute bottom-20 right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-float"
-          style={{ animationDelay: "2s" }}
-        />
-      </div>
-
-      <div className="container-max relative z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center animate-fade-in">
-          {/* LEFT - TEXT */}
-          <div className="text-center md:text-left">
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-              <span className="gradient-text">Abdülkadir</span>
-              <br />
-              <span className="text-foreground">Balcı</span>
-            </h1>
-
-            <p className="text-xl md:text-2xl text-muted-foreground mb-4">
-              Software Developer
+        <div className="grid gap-8 p-5 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p className="text-sm text-dim">
+              <span className="text-term">$</span> {CMD.slice(0, typed)}
+              {!done && <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-blink bg-term" />}
             </p>
 
-            <p className="text-lg text-muted-foreground mb-12 leading-relaxed max-w-2xl">
-Modern web uygulamaları ve backend sistemleri geliştiriyorum. ASP.NET Core, React ve modern teknolojilerle kullanıcı deneyimini ön planda tutan çözümler üretiyorum. Öte yandan Flutter ile mobil uygulama geliştirme alanında da kendimi geliştirdim. Bilgi İşlem departmanında yaptığım stajım sayesinde son kullanıcı desteği ve donanım konularında bilgi sahibiyim. Ayrıca otomasyon sistemlerinin bakımı hakkında da tecrübem mevcut.            </p>
+            <div className={`transition-opacity duration-500 ${done ? "opacity-100" : "opacity-0"}`}>
+              <h1 className="mt-3 text-4xl font-bold tracking-tight text-fg sm:text-5xl md:text-6xl">
+                {profile.name}
+              </h1>
+              <p className="mt-3 text-base text-term sm:text-lg">{t.role}</p>
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-dim sm:text-base">{t.intro}</p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start mb-16">
-              <button onClick={scrollToProjects} className="btn-hero-primary group">
-                Projelerime Göz At
-                <ArrowDown className="ml-2 h-5 w-5 group-hover:translate-y-1 transition-transform" />
-              </button>
+              <dl className="mt-6 grid max-w-xl grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
+                {t.facts.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="inline text-amber">{k}:</dt> <dd className="inline text-fg">{v}</dd>
+                  </div>
+                ))}
+              </dl>
 
-              <button onClick={scrollToContact} className="btn-hero-secondary group">
-                <Mail className="mr-2 h-5 w-5" />
-                Bana Ulaş
-              </button>
-            </div>
-
-            <div className="grid grid-cols-3 gap-8 max-w-md">
-              <div className="text-center">
-                <div className="text-3xl font-bold gradient-text mb-2">2</div>
-                <div className="text-muted-foreground">Yıl Deneyim</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold gradient-text mb-2">4</div>
-                <div className="text-muted-foreground">Tamamlanan Proje</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold gradient-text mb-2">5</div>
-                <div className="text-muted-foreground">Teknoloji Stack</div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#projects" className="btn-primary">
+                  <ArrowDown size={16} /> {t.ctaProjects}
+                </a>
+                <a href="#contact" className="btn-ghost">
+                  <Mail size={16} /> {t.ctaContact}
+                </a>
               </div>
             </div>
           </div>
 
-          {/* RIGHT - IMAGE */}
-          <div className="flex justify-center md:justify-end">
-
-            <img
-              src="/kariyer.webp"
-              alt="Abdülkadir Balcı"
-              className="w-64 h-64 rounded-full object-cover shadow-lg"
-            />
-          </div>
+          <img
+            src={profile.photo}
+            alt={profile.name}
+            width={208}
+            height={208}
+            className="mx-auto h-40 w-40 rounded-md border border-line object-cover grayscale-[35%] contrast-110 md:h-52 md:w-52"
+          />
         </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <ArrowDown className="h-6 w-6 text-muted-foreground" />
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

@@ -1,22 +1,13 @@
-# Kişisel Portfolyo Sitem - abdulkadirbalci.com
+# abdulkadirbalci.com
 
-Bu depo, [abdulkadirbalci.com](https://abdulkadirbalci.com) adresinde yayında olan kişisel portfolyo sitemin kaynak kodlarını içerir.
+Kişisel portföy sitesi. React 18 + TypeScript + Vite + Tailwind.
 
-Bu siteyi, bir yazılım geliştirici olarak yeteneklerimi, tamamladığım projeleri ve profesyonel geçmişimi sergilemek amacıyla geliştirdim.
+```bash
+npm install
+npm run dev      # http://localhost:8080
+npm run build    # tip kontrolü + üretim çıktısı (dist/)
+```
 
-> **Canlı Site:** [https://abdulkadirbalci.com](https://abdulkadirbalci.com)
+Bütün metinler (TR/EN), projeler, deneyim ve yetenekler `src/content.ts` içinde. İçerik güncellemek için başka dosyaya dokunmana gerek yok.
 
----
-
-
-## ✨ Projenin Amacı ve Özellikleri
-
-* **Hakkımda:** Profesyonel profilim, eğitimim  ve hedeflerim hakkında bir özet.
-* **Projelerim:** `Alo Köfte`, `Teklif Sepeti`, `Neo Card`gibi tamamladığım veya üzerinde çalıştığım projelerin sergilenmesi (GitHub linkleri ve canlı demo linkleri ile).
-* **Yetenekler:** Uzman olduğum teknolojilerin (C#, .NET, React, Flutter vb.) listesi.
-* **İletişim:** Bana ulaşmak için bir iletişim formu veya sosyal medya (LinkedIn, GitHub) linkleri.
-* **Duyarlı Tasarım (Responsive):** Tüm cihazlarda (mobil, tablet, masaüstü) düzgün çalışan bir arayüz.
-
-
-
- 
+Dil: varsayılan Türkçe, `?lang=en` ile İngilizce açılır; seçim tarayıcıda hatırlanır.
