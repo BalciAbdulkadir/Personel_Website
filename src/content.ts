@@ -27,6 +27,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "footylore",
+    name: "FootyLore",
+    kind: "mobile",
+    featured: true,
+    tagline: { tr: "Günlük futbol bilgi oyunları · Google Play'de", en: "Daily football trivia games · on Google Play" },
+    body: {
+      tr: "Her gece yenilenen beş futbol bilgi oyunu tek uygulamada: Kesişim, Bonservis, Izgara, Bingo ve Top 10. Herkes aynı gün aynı bulmacayı çözüyor, her oyun günde bir kez oynanıyor. Cevaplar ve puanlar hile yapılamasın diye sunucuda kontrol ediliyor, sonuçlar günlük, haftalık ve tüm zamanlar liderlik tablolarına düşüyor. Sorular her gün Cloud Run'da çalışan bir .NET işiyle otomatik üretiliyor. Celal Usta ile iki kişilik ekip olarak geliştirip yayına aldık.",
+      en: "Five football trivia games in one app, refreshed every night: Kesişim, Bonservis, Izgara, Bingo and Top 10. Everyone gets the same puzzles each day, and each game can be played once a day. Answers and scores are validated server-side so nobody can cheat, and results feed daily, weekly and all-time leaderboards. A .NET job on Cloud Run generates the questions automatically every day. Built and shipped as a two-person team with Celal Usta.",
+    },
+    stack: ["Flutter", "Riverpod", "Supabase", "PostgreSQL", "C# / .NET 10", "Cloud Run Jobs", "Python", "Docker", "Firebase", "GitHub Actions"],
+    playStore: "https://play.google.com/store/apps/details?id=com.footylore.app",
+  },
+  {
     slug: "neo-card",
     name: "Neo Card",
     kind: "mobile",
