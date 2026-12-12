@@ -19,8 +19,10 @@ export type Project = {
   body: Record<Lang, string>;
   stack: string[];
   kind: "web" | "mobile";
-  github: string;
+  github?: string;
   demo?: string;
+  playStore?: string;
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
@@ -213,6 +215,8 @@ export const ui = {
     projTitle: "ls ~/projeler",
     source: "kaynak",
     live: "canlı",
+    playStore: "Google Play",
+    shipped: "yayında",
     skillsTitle: "cat yetenekler.txt",
     contactTitle: "iletisim --now",
     contactText: "IT pozisyonu, yazılım işi ya da bir proje fikri. Hangisi olursa olsun yazın.",
@@ -249,6 +253,8 @@ export const ui = {
     projTitle: "ls ~/projects",
     source: "source",
     live: "live",
+    playStore: "Google Play",
+    shipped: "shipped",
     skillsTitle: "cat skills.txt",
     contactTitle: "contact --now",
     contactText: "An IT role, a software job or a project idea. Whatever it is, drop me a line.",
